@@ -1,0 +1,17 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: rgba(rgb(99, 5, 5), rgb(43, 116, 43), blue, alpha);
+}
+
+.wrapper{
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.calc-button-row{
+    grid-row: calc();
+}
