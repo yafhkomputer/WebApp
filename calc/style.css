@@ -18,16 +18,19 @@ body{
 }
 
 .calc-button{
+    font-family: "Fira Code", monospace;
     box-sizing: border-box;
     width: 60px;
     height: 60px;
     margin-left: 9px;
-    background-color: white;
+    background-color: #b37212;
     border-radius: 16px;
+    border: none;
+    outline: none;
 }
 
 .calc-button:hover{
-    background: #afb3af;
+    background: orange;
 }
 
 .screen{

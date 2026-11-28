@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0d14">
+<meta name="description" content="Jalur belajar frontend: 5 proyek bertingkat untuk menguasai HTML, CSS, dan JavaScript — lengkap dengan gambaran, alur pengerjaan, dan kode awal.">
+<title>rute.belajar — 5 Proyek HTML, CSS & JavaScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d14; --bg-2:#0d1119; --surface:#121724; --surface-2:#171d2c; --surface-3:#1f2637;
+  --line:rgba(148,163,184,.14); --line-2:rgba(148,163,184,.24);
+  --text:#eaeef7; --muted:#9aa6bd; --faint:#6b7488;
+  --html:#ff6a3d; --css:#4c8dff; --js:#f6c445; --cyan:#25d0e6; --magenta:#e368f0;
+  --green:#3ad29f; --amber:#f6b93b; --red:#ff6b81; --info:#5aa2ff;
+  --nav-h:66px;
+  --ff-disp:'Space Grotesk',sans-serif; --ff-body:'Plus Jakarta Sans',sans-serif; --ff-mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--ff-body);color:var(--text);background:transparent;line-height:1.6;overflow-x:hidden;position:relative;letter-spacing:.1px}
+section{scroll-margin-top:88px}
+h1,h2,h3,h4{font-family:var(--ff-disp);line-height:1.12;letter-spacing:-.5px;font-weight:600}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul,ol{list-style:none}
+::selection{background:var(--css);color:#fff}
+:focus-visible{outline:2px solid var(--css);outline-offset:3px;border-radius:6px}
+
+/* ---------- scrollbar ---------- */
+*{scrollbar-width:thin;scrollbar-color:var(--surface-3) transparent}
+::-webkit-scrollbar{width:12px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--css),var(--magenta));border-radius:20px;border:3px solid var(--bg-2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--html),var(--js))}
+
+/* ---------- ambient background ---------- */
+.bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.34;will-change:transform}
+.blob.b1{width:520px;height:520px;background:radial-gradient(circle,var(--html),transparent 68%);top:-160px;left:-120px;animation:drift1 26s ease-in-out infinite}
+.blob.b2{width:560px;height:560px;background:radial-gradient(circle,var(--css),transparent 68%);top:32%;right:-180px;animation:drift2 30s ease-in-out infinite}
+.blob.b3{width:480px;height:480px;background:radial-gradient(circle,var(--magenta),transparent 68%);bottom:-160px;left:24%;animation:drift3 34s ease-in-out infinite}
+@keyframes drift1{50%{transform:translate(120px,80px) scale(1.12)}}
+@keyframes drift2{50%{transform:translate(-100px,60px) scale(1.08)}}
+@keyframes drift3{50%{transform:translate(80px,-70px) scale(1.14)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.scroll-prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;background:linear-gradient(90deg,var(--html),var(--js),var(--cyan),var(--magenta));box-shadow:0 0 12px rgba(76,141,255,.5);transition:width .1s linear}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.section{padding:96px 0;position:relative}
+.eyebrow{font-family:var(--ff-mono);font-size:12.5px;letter-spacing:1px;color:var(--css);text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--css)}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px)}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:16.5px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:flex;align-items:center;
+  background:rgba(10,13,20,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.scrolled{border-bottom-color:var(--line);background:rgba(10,13,20,.82)}
+.nav .wrap{display:flex;align-items:center;gap:20px;width:100%}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--ff-disp);font-weight:700;font-size:17px}
+.brand .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:var(--ff-mono);font-weight:600;font-size:15px;color:#0a0d14;background:linear-gradient(135deg,var(--js),var(--html));box-shadow:0 4px 16px rgba(255,106,61,.35)}
+.brand b{color:var(--text)}.brand span{color:var(--faint);font-weight:500}
+.nav-links{display:flex;gap:4px;margin-left:12px}
+.nav-link{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:8px;font-weight:500;transition:color .2s,background .2s;position:relative}
+.nav-link:hover{color:var(--text);background:var(--surface)}
+.nav-link.active{color:var(--text)}
+.nav-link.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--css),var(--magenta))}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.prog-pill{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:30px;background:var(--surface);font-family:var(--ff-mono);font-size:13px}
+.prog-pill .prog-text b{color:var(--js)}
+.ring-mini{width:24px;height:24px;transform:rotate(-90deg)}
+.ring-mini .ring-bg{fill:none;stroke:var(--surface-3);stroke-width:3}
+.ring-mini .ring-fg{fill:none;stroke:url(#gmini);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:10px 18px;border-radius:11px;transition:transform .18s,box-shadow .25s,background .2s,border-color .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:linear-gradient(135deg,var(--js),var(--html));color:#0a0d14;box-shadow:0 6px 22px rgba(246,196,69,.28)}
+.btn-primary:hover{box-shadow:0 10px 30px rgba(255,106,61,.42);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--text);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--css);background:var(--surface-2);transform:translateY(-2px)}
+.menu-btn{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:18px}
+.mobile-menu{position:fixed;top:var(--nav-h);left:0;right:0;z-index:99;background:rgba(10,13,20,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 24px 20px;display:none;flex-direction:column;gap:4px;transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+.mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
+.mobile-menu .nav-link{padding:12px;font-size:16px}
+.mobile-menu .btn{margin-top:8px;justify-content:center}
+
+/* ---------- hero ---------- */
+.hero{padding:calc(var(--nav-h) + 70px) 0 84px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,60px);font-weight:700;letter-spacing:-1.5px}
+.hero h1 .c-html{color:var(--html)}.hero h1 .c-css{color:var(--css)}.hero h1 .c-js{color:var(--js)}
+.hero .lead{color:var(--muted);font-size:17.5px;margin-top:22px;max-width:520px}
+.hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.hstat b{font-family:var(--ff-disp);font-size:26px;display:block;background:linear-gradient(120deg,var(--text),var(--muted));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hstat span{font-size:12.5px;color:var(--faint);font-family:var(--ff-mono);letter-spacing:.5px}
+.hero-anim{opacity:0;animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+.terminal{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative}
+.terminal::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(135deg,rgba(255,106,61,.4),transparent 40%,rgba(76,141,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.term-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.dots{display:inline-flex;gap:6px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:var(--red)}.dots i:nth-child(2){background:var(--amber)}.dots i:nth-child(3){background:var(--green)}
+.term-title{font-family:var(--ff-mono);font-size:12.5px;color:var(--faint)}
+.term-body{padding:20px 18px;font-family:var(--ff-mono);font-size:13.5px;min-height:262px}
+.tline{opacity:0;transform:translateY(6px);transition:.4s;margin-bottom:9px;white-space:pre-wrap;word-break:break-word}
+.tline.show{opacity:1;transform:none}
+.tline .tp{color:var(--faint);margin-right:6px}
+.tline.c-cmd .tt{color:var(--text)}.tline.c-dim .tt{color:var(--muted)}
+.tline.c-html .tt{color:var(--html)}.tline.c-js .tt{color:var(--js)}.tline.c-css .tt{color:var(--css)}
+.tline.c-cyan .tt{color:var(--cyan)}.tline.c-magenta .tt{color:var(--magenta)}.tline.c-ok .tt{color:var(--green)}
+.tcursor{color:var(--js);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- tech ---------- */
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tech-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.tech-card::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+.tech-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.tech-icon{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-family:var(--ff-mono);font-weight:600;font-size:19px;color:#0a0d14;background:var(--accent);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 40%,transparent);margin-bottom:18px}
+.tech-card h3{font-size:21px;display:flex;align-items:baseline;gap:10px}
+.tech-card h3 small{font-family:var(--ff-mono);font-size:12px;color:var(--accent);font-weight:500}
+.tech-card p{color:var(--muted);font-size:14.5px;margin:12px 0 16px}
+.tech-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tech-tags span{font-family:var(--ff-mono);font-size:11.5px;padding:4px 9px;border-radius:20px;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent)}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:34px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--surface),rgba(18,23,36,.4))}
+.ctrl-group{display:flex;align-items:center;gap:8px}
+.ctrl-label{font-family:var(--ff-mono);font-size:11.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.5px}
+.tech-chip{font-family:var(--ff-mono);font-size:13px;padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);transition:.2s}
+.tech-chip:hover{color:var(--text);border-color:var(--line-2)}
+.tech-chip.active{color:#0a0d14;font-weight:600;border-color:transparent}
+.tech-chip[data-tech="all"].active{background:linear-gradient(135deg,var(--text),var(--muted))}
+.tech-chip[data-tech="html"].active{background:var(--html)}
+.tech-chip[data-tech="css"].active{background:var(--css)}
+.tech-chip[data-tech="js"].active{background:var(--js)}
+select{font-family:var(--ff-mono);font-size:13px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);cursor:pointer}
+select:hover{border-color:var(--line-2)}
+.ctrl-spacer{flex:1}
+.count-label{font-family:var(--ff-mono);font-size:12px;color:var(--faint)}
+.mini-btn{font-size:13px;font-weight:500;padding:8px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);transition:.2s;display:inline-flex;gap:6px;align-items:center}
+.mini-btn:hover{color:var(--text);border-color:var(--css)}
+.mini-btn.danger:hover{border-color:var(--red);color:var(--red)}
+
+/* ---------- path / project ---------- */
+.path{position:relative}
+.path::before{content:"";position:absolute;left:26px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,var(--html),var(--js),var(--css),var(--cyan),var(--magenta));opacity:.5;border-radius:2px}
+.project{position:relative;padding-left:66px;margin-bottom:26px}
+.milestone{position:absolute;left:0;top:20px;width:54px;display:flex;justify-content:center}
+.milestone .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--ff-mono);font-weight:600;font-size:14px;color:var(--accent);background:var(--bg-2);border:2px solid var(--accent);box-shadow:0 0 0 5px var(--bg),0 0 20px color-mix(in srgb,var(--accent) 45%,transparent);transition:.3s;z-index:1}
+.project.done .milestone .dot{background:var(--green);border-color:var(--green);color:#0a0d14;box-shadow:0 0 0 5px var(--bg),0 0 22px rgba(58,210,159,.5)}
+.card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.project.done .card{border-color:rgba(58,210,159,.35)}
+.card-bar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015);flex-wrap:wrap}
+.fname{font-family:var(--ff-mono);font-size:13px;color:var(--muted)}
+.bar-meta{margin-left:auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{font-family:var(--ff-mono);font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px}
+.b-html{color:var(--html);background:rgba(255,106,61,.13);border:1px solid rgba(255,106,61,.3)}
+.b-css{color:var(--css);background:rgba(76,141,255,.13);border:1px solid rgba(76,141,255,.3)}
+.b-js{color:var(--js);background:rgba(246,196,69,.13);border:1px solid rgba(246,196,69,.3)}
+.chip{font-family:var(--ff-mono);font-size:11px;padding:3px 9px;border-radius:20px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.lvl-pemula{color:var(--green);border-color:rgba(58,210,159,.3)}
+.lvl-menengah{color:var(--amber);border-color:rgba(246,185,59,.3)}
+.lvl-lanjutan{color:var(--magenta);border-color:rgba(227,104,240,.3)}
+.card-body{padding:24px}
+.card-head{display:flex;align-items:flex-start;gap:16px}
+.big-num{font-family:var(--ff-disp);font-weight:700;font-size:40px;line-height:1;color:var(--accent);opacity:.9;min-width:52px}
+.card-head h3{font-size:22px}
+.tagline{color:var(--muted);font-size:14px;margin-top:3px}
+.done-badge{margin-left:auto;font-family:var(--ff-mono);font-size:12px;color:var(--green);padding:5px 11px;border-radius:20px;background:rgba(58,210,159,.12);border:1px solid rgba(58,210,159,.3);display:none;white-space:nowrap}
+.project.done .done-badge{display:inline-block}
+.overview{color:var(--muted);font-size:15px;margin:18px 0}
+.skills{margin-bottom:8px}
+.skills-label{font-family:var(--ff-mono);font-size:12px;color:var(--faint);display:block;margin-bottom:10px}
+.skills ul{display:flex;flex-wrap:wrap;gap:8px}
+.skills li{font-size:12.5px;padding:5px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);color:var(--text)}
+.flow-head{margin-top:20px;border-top:1px dashed var(--line);padding-top:16px}
+.link-btn{display:flex;align-items:center;gap:9px;font-family:var(--ff-disp);font-weight:600;font-size:15.5px;color:var(--text);width:100%;text-align:left}
+.link-btn .muted-note{margin-left:auto;font-family:var(--ff-mono);font-size:11.5px;color:var(--faint);font-weight:400}
+.chev{display:inline-block;color:var(--accent);transition:transform .3s;font-size:13px}
+[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.4,0,.2,1)}
+.reveal.open{grid-template-rows:1fr}
+.reveal-inner{overflow:hidden;min-height:0}
+.steps{padding:18px 0 4px}
+.step{position:relative;padding-left:46px;padding-bottom:18px}
+.step::before{content:"";position:absolute;left:15px;top:32px;bottom:-2px;width:2px;background:var(--line-2)}
+.step:last-child{padding-bottom:4px}
+.step:last-child::before{display:none}
+.step-n{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--ff-mono);font-weight:600;font-size:13px;color:#0a0d14;background:var(--accent)}
+.step-c h4{font-size:15.5px;font-family:var(--ff-disp)}
+.step-c p{color:var(--muted);font-size:14px;margin-top:3px}
+.code-toggle{display:flex;align-items:center;gap:9px;font-family:var(--ff-mono);font-size:13px;color:var(--cyan);padding:10px 0 4px}
+.code-block{margin:10px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#080b12}
+.code-top{display:flex;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.code-lang{font-family:var(--ff-mono);font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:1px}
+.copy-btn{margin-left:auto;font-family:var(--ff-mono);font-size:12px;color:var(--muted);padding:4px 10px;border-radius:7px;border:1px solid var(--line);transition:.2s}
+.copy-btn:hover{color:var(--text);border-color:var(--cyan)}
+.copy-btn.ok{color:var(--green);border-color:var(--green)}
+.code-block pre{overflow-x:auto;padding:16px;font-family:var(--ff-mono);font-size:12.8px;line-height:1.75;tab-size:2}
+.tk-c{color:var(--faint);font-style:italic}.tk-s{color:var(--green)}.tk-t{color:var(--html)}.tk-k{color:var(--magenta)}.tk-n{color:var(--js)}
+.card-actions{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+.btn-done{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);font-weight:600;font-size:14px;padding:11px 18px;border-radius:11px;transition:.2s}
+.btn-done:hover{background:var(--accent);color:#0a0d14;transform:translateY(-2px)}
+.project.done .btn-done{border-color:rgba(58,210,159,.4);color:var(--green);background:rgba(58,210,159,.08)}
+.project.done .btn-done:hover{background:var(--green);color:#0a0d14}
+.empty{padding:50px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;font-family:var(--ff-mono)}
+
+/* ---------- progress ---------- */
+.prog-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:center}
+.prog-panel{background:linear-gradient(160deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:20px;padding:34px;text-align:center;position:relative;overflow:hidden}
+.prog-panel::before{content:"";position:absolute;top:-40%;left:-20%;width:80%;height:80%;background:radial-gradient(circle,rgba(76,141,255,.16),transparent 70%)}
+.ring-wrap{position:relative;width:170px;height:170px;margin:0 auto 8px}
+.ring-big{width:170px;height:170px;transform:rotate(-90deg)}
+.ring-big .ring-bg{fill:none;stroke:var(--surface-3);stroke-width:9}
+.ring-big .ring-fg{fill:none;stroke:url(#gbig);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1)}
+.ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-center b{font-family:var(--ff-disp);font-size:38px;font-weight:700}
+.ring-center span{font-family:var(--ff-mono);font-size:12px;color:var(--faint)}
+.prog-stats{display:flex;justify-content:center;gap:26px;margin:22px 0 16px;position:relative}
+.pstat b{font-family:var(--ff-disp);font-size:20px;display:block}
+.pstat span{font-family:var(--ff-mono);font-size:11px;color:var(--faint)}
+.bar{height:8px;border-radius:8px;background:var(--surface-3);overflow:hidden;position:relative}
+.bar-fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--html),var(--js),var(--cyan),var(--magenta));transition:width .7s cubic-bezier(.4,0,.2,1)}
+.prog-msg{color:var(--muted);font-size:14.5px;margin-top:18px;min-height:44px;position:relative}
+.checklist{display:flex;flex-direction:column;gap:10px}
+.check-item{display:flex;align-items:center;gap:14px;padding:15px 18px;border:1px solid var(--line);border-radius:13px;background:var(--surface);text-align:left;transition:.25s;width:100%}
+.check-item:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent);transform:translateX(4px)}
+.check-box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line-2);display:grid;place-items:center;font-size:14px;color:#0a0d14;transition:.25s;flex-shrink:0}
+.check-item.done .check-box{background:var(--green);border-color:var(--green)}
+.check-num{font-family:var(--ff-mono);font-size:13px;color:var(--accent);font-weight:600}
+.check-title{font-weight:600;font-size:15px}
+.check-item.done .check-title{color:var(--muted)}
+.check-hours{margin-left:auto;font-family:var(--ff-mono);font-size:12px;color:var(--faint)}
+
+/* ---------- glossary ---------- */
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gloss{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:18px;transition:.25s}
+.gloss:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.gloss dt{font-family:var(--ff-mono);font-size:14px;font-weight:600;color:var(--cyan);margin-bottom:7px}
+.gloss dd{color:var(--muted);font-size:13.5px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:56px 0 40px;background:var(--bg-2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;margin-bottom:36px}
+.foot-brand p{color:var(--muted);font-size:14.5px;margin-top:14px;max-width:380px}
+.foot-note{margin-top:18px;font-family:var(--ff-mono);font-size:13px;color:var(--js);padding:12px 16px;border:1px dashed rgba(246,196,69,.3);border-radius:11px;background:rgba(246,196,69,.05)}
+.foot-links h4{font-family:var(--ff-mono);font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--faint);margin-bottom:16px}
+.foot-links a{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:14.5px;padding:6px 0;transition:.2s}
+.foot-links a:hover{color:var(--css);transform:translateX(4px)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--ff-mono);font-size:12.5px;color:var(--faint)}
+
+/* ---------- toast ---------- */
+.toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:10px;align-items:center;width:calc(100% - 32px);max-width:440px}
+.toast{display:flex;align-items:center;gap:12px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);width:100%;opacity:0;transform:translateY(16px);transition:.3s}
+.toast.in{opacity:1;transform:none}
+.toast span{flex:1}
+.toast-act{font-family:var(--ff-mono);font-size:12.5px;color:var(--js);font-weight:600;padding:5px 10px;border-radius:7px;border:1px solid rgba(246,196,69,.35);white-space:nowrap}
+.toast-act:hover{background:rgba(246,196,69,.12)}
+.toast-x{color:var(--faint);font-size:13px;padding:4px 6px}
+.toast-x:hover{color:var(--text)}
+
+.confetti{position:fixed;width:9px;height:14px;border-radius:2px;z-index:300;pointer-events:none;will-change:transform,opacity;animation:confetti 1.5s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes confetti{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(var(--r));opacity:0}}
+
+/* ---------- reveal ---------- */
+.js .reveal-on-scroll{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal-on-scroll.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .prog-grid{grid-template-columns:1fr;gap:26px}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .tech-grid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .nav-links{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .mobile-menu{display:flex}
+  .nav .btn-primary{display:none}
+  .section{padding:72px 0}
+  .path::before{left:17px}
+  .project{padding-left:46px}
+  .milestone{width:36px}
+  .milestone .dot{width:28px;height:28px;font-size:12px}
+  .card-body{padding:18px}
+  .big-num{font-size:32px;min-width:40px}
+  .card-head h3{font-size:19px}
+  .controls{padding:14px}
+  .ctrl-spacer{display:none}
+  .brand span{display:none}
+}
+@media(max-width:420px){
+  .wrap{padding:0 16px}
+  .hero-stats{gap:18px}
+  .prog-stats{gap:16px}
+  .card-head{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .js .reveal-on-scroll{opacity:1;transform:none}
+  .blob{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div>
+<div class="scroll-prog" id="scrollProg"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gmini" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c445"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient>
+  <linearGradient id="gbig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".5" stop-color="#4c8dff"/><stop offset="1" stop-color="#e368f0"/></linearGradient>
+</defs></svg>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#atas" class="brand"><span class="mark">&lt;/&gt;</span><span>rute<b>.belajar</b></span></a>
+    <nav class="nav-links">
+      <a href="#atas" class="nav-link">Beranda</a>
+      <a href="#teknologi" class="nav-link">Teknologi</a>
+      <a href="#proyek" class="nav-link">Proyek</a>
+      <a href="#progres" class="nav-link">Progres</a>
+      <a href="#kamus" class="nav-link">Kamus</a>
+    </nav>
+    <div class="nav-right">
+      <div class="prog-pill" title="Progres belajar">
+        <svg class="ring-mini" viewBox="0 0 24 24"><circle class="ring-bg" cx="12" cy="12" r="9"/><circle class="ring-fg" cx="12" cy="12" r="9"/></svg>
+        <span class="prog-text"><b id="pillCount">0</b>/5</span>
+      </div>
+      <a href="#proyek" class="btn btn-primary">Mulai Belajar →</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#atas" class="nav-link">Beranda</a>
+  <a href="#teknologi" class="nav-link">Teknologi</a>
+  <a href="#proyek" class="nav-link">Proyek</a>
+  <a href="#progres" class="nav-link">Progres</a>
+  <a href="#kamus" class="nav-link">Kamus</a>
+  <a href="#proyek" class="btn btn-primary">Mulai Belajar →</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section class="hero wrap" id="atas">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow hero-anim" style="--d:.05s">// jalur belajar frontend · dari nol ke karya</div>
+      <h1 class="hero-anim" style="--d:.15s">5 Proyek untuk Menguasai <span class="c-html">HTML</span>, <span class="c-css">CSS</span> &amp; <span class="c-js">JavaScript</span></h1>
+      <p class="lead hero-anim" style="--d:.28s">Lima proyek bertingkat yang membimbingmu dari struktur halaman hingga aplikasi interaktif. Setiap proyek punya gambaran jelas, alur pengerjaan langkah demi langkah, dan kode awal untuk memulai. 🚀</p>
+      <div class="hero-cta hero-anim" style="--d:.4s">
+        <a href="#proyek" class="btn btn-primary">Mulai dari Proyek 01 →</a>
+        <a href="#teknologi" class="btn btn-ghost">Kenali 3 Teknologi</a>
+      </div>
+      <div class="hero-stats hero-anim" style="--d:.52s">
+        <div class="hstat"><b>5</b><span>PROYEK</span></div>
+        <div class="hstat"><b>3</b><span>TEKNOLOGI</span></div>
+        <div class="hstat"><b>~40</b><span>JAM BELAJAR</span></div>
+        <div class="hstat"><b>100%</b><span>GRATIS</span></div>
+      </div>
+    </div>
+    <div class="terminal reveal-on-scroll">
+      <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span class="term-title">rute-belajar — bash</span></div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH -->
+<section class="section wrap" id="teknologi">
+  <div class="sec-head reveal-on-scroll">
+    <div class="eyebrow">// tiga pilar web</div>
+    <h2>Tiga teknologi, tiga peran</h2>
+    <p>Setiap halaman web dibangun dari tiga lapisan ini. Pahami perannya dulu, lalu lihat bagaimana tiap proyek melatihnya. 🧩</p>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card reveal-on-scroll" style="--accent:var(--html)">
+      <div class="tech-icon">&lt;/&gt;</div>
+      <h3>HTML <small>Struktur</small></h3>
+      <p>Kerangka dan isi halaman — teks, gambar, tautan, serta struktur semantik yang bermakna.</p>
+      <div class="tech-tags"><span>Tag semantik</span><span>Formulir</span><span>Aksesibilitas</span></div>
+    </div>
+    <div class="tech-card reveal-on-scroll" style="--accent:var(--css)">
+      <div class="tech-icon">#</div>
+      <h3>CSS <small>Tampilan</small></h3>
+      <p>Warna, tata letak, tipografi, dan animasi yang membuat halaman enak dilihat di semua layar.</p>
+      <div class="tech-tags"><span>Flexbox &amp; Grid</span><span>Responsive</span><span>Transisi</span></div>
+    </div>
+    <div class="tech-card reveal-on-scroll" style="--accent:var(--js)">
+      <div class="tech-icon">JS</div>
+      <h3>JavaScript <small>Interaksi</small></h3>
+      <p>Logika yang menghidupkan halaman — merespons klik, mengolah data, dan memanggil API.</p>
+      <div class="tech-tags"><span>DOM &amp; event</span><span>Fungsi &amp; state</span><span>Fetch API</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section wrap" id="proyek">
+  <div class="sec-head reveal-on-scroll">
+    <div class="eyebrow">// peta jalur · 5 milestone</div>
+    <h2>Proyek bertingkat, dari fondasi ke karya</h2>
+    <p>Ikuti urutannya — tiap proyek membangun keahlian dari yang sebelumnya. Buka alur pengerjaan, salin kode awal, dan tandai selesai saat kamu menuntaskannya. ✅</p>
+  </div>
+
+  <div class="controls reveal-on-scroll">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Fokus</span>
+      <button class="tech-chip active" data-tech="all">Semua</button>
+      <button class="tech-chip" data-tech="html">HTML</button>
+      <button class="tech-chip" data-tech="css">CSS</button>
+      <button class="tech-chip" data-tech="js">JS</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Level</span>
+      <select id="levelSel" aria-label="Filter level">
+        <option value="all">Semua level</option>
+        <option value="pemula">Pemula</option>
+        <option value="menengah">Menengah</option>
+        <option value="lanjutan">Lanjutan</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Urut</span>
+      <select id="sortSel" aria-label="Urutkan proyek">
+        <option value="order">Urutan belajar</option>
+        <option value="hours">Waktu tersingkat</option>
+        <option value="easy">Paling mudah</option>
+      </select>
+    </div>
+    <div class="ctrl-spacer"></div>
+    <span class="count-label" id="countLabel"></span>
+    <button class="mini-btn" id="expandAll">▾ Tutup semua alur</button>
+  </div>
+
+  <div class="path" id="path"></div>
+</section>
+
+<!-- PROGRESS -->
+<section class="section wrap" id="progres">
+  <div class="sec-head reveal-on-scroll">
+    <div class="eyebrow">// lacak kemajuanmu</div>
+    <h2>Progres Belajarmu</h2>
+    <p>Tandai proyek yang sudah kamu selesaikan. Progres tersimpan otomatis di browser ini — jadi kamu bisa lanjut kapan saja. 💾</p>
+  </div>
+  <div class="prog-grid">
+    <div class="prog-panel reveal-on-scroll">
+      <div class="ring-wrap">
+        <svg class="ring-big" viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" cx="60" cy="60" r="52"/></svg>
+        <div class="ring-center"><b id="ringPct">0%</b><span>selesai</span></div>
+      </div>
+      <div class="prog-stats">
+        <div class="pstat"><b id="statProyek">0/5</b><span>PROYEK</span></div>
+        <div class="pstat"><b id="statJam">0/40</b><span>JAM</span></div>
+        <div class="pstat"><b id="statPct">0%</b><span>JALUR</span></div>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <p class="prog-msg" id="progMsg"></p>
+      <button class="mini-btn danger" id="resetBtn" style="margin-top:6px">🗑️ Reset progres</button>
+    </div>
+    <div class="checklist reveal-on-scroll" id="checklist"></div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="section wrap" id="kamus">
+  <div class="sec-head reveal-on-scroll">
+    <div class="eyebrow">// kamus singkat</div>
+    <h2>Kamus Istilah</h2>
+    <p>Istilah teknis yang muncul di sepanjang jalur, dijelaskan singkat dalam satu kalimat. 📖</p>
+  </div>
+  <dl class="gloss-grid" id="gloss"></dl>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand reveal-on-scroll">
+        <a href="#atas" class="brand"><span class="mark">&lt;/&gt;</span><span>rute<b>.belajar</b></span></a>
+        <p>Jalur belajar mandiri untuk calon pengembang web. Bangun lima proyek nyata, pahami konsepnya, dan jadikan portofolio pertamamu.</p>
+        <div class="foot-note">🔁 Cara belajar paling efektif: bangun → rusak → perbaiki → ulangi. Jangan hanya menonton tutorial.</div>
+      </div>
+      <div class="foot-links reveal-on-scroll">
+        <h4>Sumber Belajar Gratis</h4>
+        <a href="https://developer.mozilla.org/id/" target="_blank" rel="noopener">📚 MDN Web Docs ↗</a>
+        <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">🔥 freeCodeCamp ↗</a>
+        <a href="https://javascript.info/" target="_blank" rel="noopener">📜 javascript.info ↗</a>
+        <a href="https://css-tricks.com/" target="_blank" rel="noopener">🎨 CSS-Tricks ↗</a>
+        <a href="https://web.dev/learn" target="_blank" rel="noopener">⚡ web.dev Learn ↗</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Dibuat untuk belajar · HTML · CSS · JavaScript</span>
+      <span>Selamat ngoding, Yafh 👋</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+"use strict";
+document.documentElement.classList.add('js');
+
+/* ---------- data ---------- */
+const TECH = {html:{label:'HTML'},css:{label:'CSS'},js:{label:'JS'}};
+const PROJECTS = [
+  {
+    id:'profil', num:'01', file:'profil.html', accent:'html', lang:'html',
+    title:'Kartu Profil Responsif', tagline:'Fondasi struktur & gaya',
+    tech:['html','css'], level:'Pemula', levelKey:'pemula', hours:4,
+    overview:'Halaman profil pribadi satu layar yang dibangun murni dengan HTML dan CSS — tanpa JavaScript. Di sini kamu melatih struktur semantik, tata letak, dan tampilan yang rapi di semua ukuran layar. Fondasi wajib sebelum masuk ke logika.',
+    skills:['HTML semantik','Box model','Flexbox','CSS Grid','Media queries','Typography'],
+    steps:[
+      {t:'Susun kerangka HTML',d:'Buat header, foto, nama, bio, dan tautan sosial memakai tag semantik seperti <header>, <main>, dan <nav>.'},
+      {t:'Reset & variabel CSS',d:'Terapkan reset dasar dan definisikan variabel warna, jarak, dan ukuran font agar konsisten.'},
+      {t:'Bangun tata letak',d:'Gunakan Flexbox atau Grid untuk memusatkan kartu dan menata elemen di dalamnya.'},
+      {t:'Beri gaya visual',d:'Atur typography, bayangan, sudut melengkung, gradien, dan efek hover pada tautan.'},
+      {t:'Buat responsif',d:'Tambahkan media queries agar tampilan tetap rapi dari ponsel hingga desktop.'},
+      {t:'Sentuhan akhir',d:'Haluskan transisi, pasang favicon, dan uji di berbagai lebar layar.'}
+    ],
+    code:[
+      '<section class="kartu">',
+      '  <img src="foto.jpg" alt="Foto profil">',
+      '  <h1>Nama Kamu</h1>',
+      '  <p>Frontend developer in progress 🚀</p>',
+      '  <nav class="sosial">',
+      '    <a href="#">GitHub</a>',
+      '    <a href="#">LinkedIn</a>',
+      '  </nav>',
+      '</section>'
+    ].join('\n')
+  },
+  {
+    id:'kalkulator', num:'02', file:'kalkulator.js', accent:'js', lang:'javascript',
+    title:'Kalkulator Interaktif', tagline:'Hidupkan halaman dengan logika',
+    tech:['html','css','js'], level:'Pemula', levelKey:'pemula', hours:6,
+    overview:'Kalkulator dengan tombol angka dan operasi dasar. Ini proyek pertama yang menghidupkan halaman dengan JavaScript: menangkap klik, mengubah tampilan (DOM), dan menyimpan state perhitungan.',
+    skills:['Seleksi DOM','Event listener','Fungsi','Tipe data & operator','State','Edge case'],
+    steps:[
+      {t:'Rancang grid tombol',d:'Susun layar tampilan dan tombol angka/operator menggunakan CSS Grid.'},
+      {t:'Tangkap input',d:'Pasang event listener pada setiap tombol untuk membaca nilai yang ditekan.'},
+      {t:'Kelola state',d:'Simpan angka dan operator dalam variabel sebagai ekspresi perhitungan.'},
+      {t:'Implementasi logika',d:'Buat fungsi tambah, kurang, kali, bagi, dan tombol sama dengan (=).'},
+      {t:'Tangani kasus khusus',d:'Atur tombol reset (C), desimal, pembagian nol, dan operasi berantai.'},
+      {t:'Dukungan keyboard',d:'(Bonus) terima input dari keyboard agar kalkulator makin nyaman dipakai.'}
+    ],
+    code:[
+      "const layar = document.querySelector('.layar');",
+      "let ekspresi = '';",
+      "",
+      "tombol.forEach(btn => {",
+      "  btn.addEventListener('click', () => {",
+      "    const nilai = btn.dataset.nilai;",
+      "    if (nilai === '=') {",
+      "      layar.textContent = hitung(ekspresi);",
+      "    } else {",
+      "      ekspresi += nilai;",
+      "      layar.textContent = ekspresi;",
+      "    }",
+      "  });",
+      "});"
+    ].join('\n')
+  },
+  {
+    id:'todo', num:'03', file:'todo-app.js', accent:'css', lang:'javascript',
+    title:'To-Do List dengan Penyimpanan', tagline:'Kelola data & simpan permanen',
+    tech:['html','css','js'], level:'Menengah', levelKey:'menengah', hours:8,
+    overview:'Aplikasi daftar tugas dengan tambah, edit, hapus, tandai selesai, dan filter. Data disimpan di localStorage sehingga tidak hilang saat halaman di-refresh. Inti dari konsep CRUD dan rendering dinamis.',
+    skills:['Array & objek','CRUD','Render dinamis','localStorage','Event delegation','Filter & sort'],
+    steps:[
+      {t:'Tentukan model data',d:'Representasikan tugas sebagai array objek { id, teks, selesai }.'},
+      {t:'Fungsi render',d:'Buat fungsi yang menggambar daftar ke layar berdasarkan data terkini.'},
+      {t:'Tambah (Create)',d:'Form input menambah tugas ke array lalu memanggil render.'},
+      {t:'Ubah & hapus',d:'Tandai selesai, edit teks, dan hapus item dengan memanipulasi array.'},
+      {t:'Simpan permanen',d:'Serialize ke localStorage dan muat kembali saat halaman dibuka.'},
+      {t:'Filter & pengalaman',d:'Tambah filter (semua/aktif/selesai), penghitung sisa, animasi, dan empty state.'}
+    ],
+    code:[
+      "let tugas = JSON.parse(localStorage.getItem('tugas')) || [];",
+      "",
+      "function simpan() {",
+      "  localStorage.setItem('tugas', JSON.stringify(tugas));",
+      "  render();",
+      "}",
+      "",
+      "function tambah(teks) {",
+      "  tugas.push({ id: Date.now(), teks, selesai: false });",
+      "  simpan();",
+      "}"
+    ].join('\n')
+  },
+  {
+    id:'cuaca', num:'04', file:'cuaca-api.js', accent:'cyan', lang:'javascript',
+    title:'Aplikasi Cuaca (API)', tagline:'Terhubung ke data nyata',
+    tech:['html','css','js'], level:'Menengah', levelKey:'menengah', hours:10,
+    overview:'Aplikasi cuaca yang menampilkan data nyata dari API publik. Kamu belajar fetch, async/await, membaca JSON, serta menangani kondisi loading dan error — pengalaman pertama dengan data eksternal.',
+    skills:['Fetch API','async / await','JSON','Error handling','Loading state','Query params'],
+    steps:[
+      {t:'Siapkan API',d:'Daftar ke penyedia cuaca (mis. OpenWeatherMap), dapatkan API key, dan baca dokumentasinya.'},
+      {t:'UI pencarian',d:'Buat kolom input nama kota dan tombol cari.'},
+      {t:'Ambil data',d:'Tulis fungsi async yang memanggil endpoint memakai fetch.'},
+      {t:'Parse & tampilkan',d:'Ekstrak suhu, kondisi, ikon, dan kelembapan dari JSON lalu render.'},
+      {t:'Loading & error',d:'Tampilkan spinner saat memuat dan pesan ramah saat permintaan gagal.'},
+      {t:'Pengayaan',d:'(Bonus) prakiraan beberapa hari, geolokasi, dan tema siang/malam mengikuti cuaca.'}
+    ],
+    code:[
+      "async function ambilCuaca(kota) {",
+      "  const url = `https://api.openweathermap.org/data/2.5/weather?q=${kota}&appid=${KEY}`;",
+      "  try {",
+      "    tampilLoading();",
+      "    const res = await fetch(url);",
+      "    if (!res.ok) throw new Error('Kota tidak ditemukan');",
+      "    const data = await res.json();",
+      "    tampilkan(data);",
+      "  } catch (err) {",
+      "    tampilError(err.message);",
+      "  }",
+      "}"
+    ].join('\n')
+  },
+  {
+    id:'game', num:'05', file:'game-memori.js', accent:'magenta', lang:'javascript',
+    title:'Game Memori (Capstone)', tagline:'Satukan semuanya jadi karya',
+    tech:['html','css','js'], level:'Lanjutan', levelKey:'lanjutan', hours:12,
+    overview:'Game mencocokkan kartu yang menyatukan semua keahlian: layout, animasi CSS, logika permainan, timer, dan state yang kompleks. Proyek penutup untuk membuktikan kamu bisa menggabungkan HTML, CSS, dan JS.',
+    skills:['State permainan','Timer & interval','Animasi & transisi','Algoritma shuffle','Win / loss logic','Skor terbaik'],
+    steps:[
+      {t:'Buat & acak deck',d:'Siapkan pasangan kartu lalu acak posisinya dengan algoritma Fisher–Yates.'},
+      {t:'Render papan',d:'Gambar grid kartu dengan efek balik (flip) 3D memakai CSS.'},
+      {t:'Interaksi buka kartu',d:'Klik untuk membuka kartu; simpan maksimal dua kartu terbuka.'},
+      {t:'Logika pencocokan',d:'Bandingkan dua kartu, kunci sementara bila berbeda, tandai bila cocok.'},
+      {t:'Timer & skor',d:'Hitung jumlah langkah, waktu berjalan, dan simpan skor terbaik.'},
+      {t:'Menang & ulang',d:'Deteksi saat semua cocok, tampilkan animasi kemenangan, dan tombol main lagi.'}
+    ],
+    code:[
+      "function acak(array) {",
+      "  for (let i = array.length - 1; i > 0; i--) {",
+      "    const j = Math.floor(Math.random() * (i + 1));",
+      "    [array[i], array[j]] = [array[j], array[i]];",
+      "  }",
+      "  return array;",
+      "}",
+      "",
+      "const deck = acak([...ikon, ...ikon]);"
+    ].join('\n')
+  }
+];
+const GLOSSARY = [
+  ['HTML','Bahasa markup untuk menyusun struktur dan isi halaman.'],
+  ['CSS','Bahasa untuk mengatur tampilan: warna, tata letak, dan animasi.'],
+  ['JavaScript','Bahasa pemrograman yang membuat halaman menjadi interaktif.'],
+  ['DOM','Representasi halaman sebagai objek yang bisa dibaca dan diubah oleh JS.'],
+  ['Event listener','Pendengar aksi (klik, ketik) yang memicu sebuah fungsi.'],
+  ['State','Data kondisi aplikasi saat ini yang menentukan apa yang tampil.'],
+  ['CRUD','Create, Read, Update, Delete — empat operasi dasar pada data.'],
+  ['localStorage','Penyimpanan di browser yang tetap ada setelah halaman di-refresh.'],
+  ['API','Antarmuka untuk meminta atau mengirim data antar sistem.'],
+  ['Fetch','Fungsi JS untuk mengambil data dari jaringan atau API.'],
+  ['async / await','Cara menulis kode asynchronous agar terbaca seperti berurutan.'],
+  ['JSON','Format teks ringan untuk bertukar data.'],
+  ['Responsive','Tampilan yang menyesuaikan diri di berbagai ukuran layar.'],
+  ['Flexbox / Grid','Sistem CSS untuk menata letak elemen secara fleksibel.'],
+  ['Media query','Aturan CSS yang aktif hanya pada kondisi layar tertentu.'],
+  ['Fisher–Yates','Algoritma mengacak urutan secara merata dan adil.']
+];
+const TERM_LINES = [
+  {p:'$',t:'npm run belajar',c:'cmd'},
+  {p:'>',t:'menyiapkan jalur frontend...',c:'dim'},
+  {p:'├─',t:'01 profil.html — fondasi',c:'html'},
+  {p:'├─',t:'02 kalkulator.js — logika',c:'js'},
+  {p:'├─',t:'03 todo-app.js — data',c:'css'},
+  {p:'├─',t:'04 cuaca-api.js — async',c:'cyan'},
+  {p:'└─',t:'05 game-memori.js — capstone',c:'magenta'},
+  {p:'✓',t:'5 proyek siap. mulai dari yang pertama!',c:'ok'}
+];
+
+/* ---------- state ---------- */
+const LS_KEY='rute-belajar-v1';
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const getVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let done = new Set();
+try{ const raw=JSON.parse(localStorage.getItem(LS_KEY)||'[]'); if(Array.isArray(raw)) raw.forEach(id=>{ if(PROJECTS.some(p=>p.id===id)) done.add(id); }); }catch(e){}
+let filterTech='all', filterLevel='all', sortMode='order';
+const flowOpen = new Set(PROJECTS.map(p=>p.id));
+const codeOpen = new Set();
+const C_MINI=2*Math.PI*9, C_BIG=2*Math.PI*52;
+const levelRank = p => ({pemula:1,menengah:2,lanjutan:3}[p.levelKey]||9);
+
+/* ---------- refs ---------- */
+const pathEl=document.getElementById('path');
+const checklistEl=document.getElementById('checklist');
+const toastWrap=document.getElementById('toasts');
+const countLabel=document.getElementById('countLabel');
+const expandAllBtn=document.getElementById('expandAll');
+
+/* ---------- highlight ---------- */
+function highlight(code){
+  const e=code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const re=/(&lt;!--[\s\S]*?--&gt;|\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(&lt;\/?[a-zA-Z][\w-]*|\/?&gt;)|\b(const|let|var|function|return|if|else|for|while|async|await|new|of|in|true|false|null|undefined|document|window|localStorage|JSON|Math|Array|Object|fetch|then|catch|class|this|typeof|switch|case|break|default|try|throw|Error|Date)\b|\b(\d+(?:\.\d+)?)\b/g;
+  return e.replace(re,(m,c,s,t,k,n)=>{
+    if(c)return '<span class="tk-c">'+c+'</span>';
+    if(s)return '<span class="tk-s">'+s+'</span>';
+    if(t)return '<span class="tk-t">'+t+'</span>';
+    if(k)return '<span class="tk-k">'+k+'</span>';
+    if(n)return '<span class="tk-n">'+n+'</span>';
+    return m;
+  });
+}
+
+/* ---------- render ---------- */
+function visibleProjects(){
+  let list=PROJECTS.filter(p=>(filterTech==='all'||p.tech.includes(filterTech))&&(filterLevel==='all'||p.levelKey===filterLevel));
+  if(sortMode==='hours') list=[...list].sort((a,b)=>a.hours-b.hours);
+  else if(sortMode==='easy') list=[...list].sort((a,b)=>levelRank(a)-levelRank(b)||a.hours-b.hours);
+  return list;
+}
+function projectCard(p){
+  const isDone=done.has(p.id), fo=flowOpen.has(p.id), co=codeOpen.has(p.id);
+  const badges=p.tech.map(t=>`<span class="badge b-${t}">${TECH[t].label}</span>`).join('');
+  const skills=p.skills.map(s=>`<li>${esc(s)}</li>`).join('');
+  const steps=p.steps.map((s,i)=>`<li class="step"><span class="step-n">${i+1}</span><div class="step-c"><h4>${esc(s.t)}</h4><p>${esc(s.d)}</p></div></li>`).join('');
+  return `
+  <article class="project reveal-on-scroll ${isDone?'done':''}" data-id="${p.id}" style="--accent:var(--${p.accent})">
+    <div class="milestone"><span class="dot">${isDone?'✓':p.num}</span></div>
+    <div class="card">
+      <div class="card-bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="fname">${esc(p.file)}</span>
+        <span class="bar-meta">${badges}<span class="chip lvl-${p.levelKey}">${esc(p.level)}</span><span class="chip">⏱ ${p.hours} jam</span></span>
+      </div>
+      <div class="card-body">
+        <header class="card-head">
+          <span class="big-num">${p.num}</span>
+          <div><h3>${esc(p.title)}</h3><p class="tagline">${esc(p.tagline)}</p></div>
+          <span class="done-badge">✓ Selesai</span>
+        </header>
+        <p class="overview">${esc(p.overview)}</p>
+        <div class="skills"><span class="skills-label">🎯 Yang kamu pelajari</span><ul>${skills}</ul></div>
+        <div class="flow-head">
+          <button class="link-btn" data-action="toggle-flow" aria-expanded="${fo}"><span class="chev">▸</span> 🧭 Alur Pengerjaan <span class="muted-note">${p.steps.length} langkah</span></button>
+        </div>
+        <div class="reveal ${fo?'open':''}" data-reveal="flow"><div class="reveal-inner">
+          <ol class="steps">${steps}</ol>
+          <button class="code-toggle" data-action="toggle-code" aria-expanded="${co}"><span class="chev">▸</span> &lt;/&gt; Lihat kode awal</button>
+          <div class="reveal ${co?'open':''}" data-reveal="code"><div class="reveal-inner">
+            <div class="code-block">
+              <div class="code-top"><span class="code-lang">${esc(p.lang)}</span><button class="copy-btn" data-action="copy">📋 Salin</button></div>
+              <pre><code>${highlight(p.code)}</code></pre>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="card-actions"><button class="btn-done" data-action="toggle-done">${isDone?'↺ Tandai belum selesai':'✓ Tandai Selesai'}</button></div>
+      </div>
+    </div>
+  </article>`;
+}
+function renderPath(instant){
+  const list=visibleProjects();
+  pathEl.innerHTML = list.length ? list.map(projectCard).join('') : '<div class="empty">🔍 Tidak ada proyek untuk filter ini. Coba ubah fokus atau level.</div>';
+  countLabel.textContent=`${list.length} dari ${PROJECTS.length} proyek`;
+  updateExpandLabel();
+  if(instant) pathEl.querySelectorAll('.reveal-on-scroll').forEach(el=>el.classList.add('in'));
+  else observeReveals(pathEl);
+}
+function updateExpandLabel(){
+  const vis=visibleProjects();
+  const allOpen=vis.length>0 && vis.every(p=>flowOpen.has(p.id));
+  expandAllBtn.textContent=allOpen?'▾ Tutup semua alur':'▸ Buka semua alur';
+}
+function renderChecklist(){
+  checklistEl.innerHTML=PROJECTS.map(p=>`
+    <button class="check-item" data-id="${p.id}" aria-pressed="false" style="--accent:var(--${p.accent})">
+      <span class="check-box"></span><span class="check-num">${p.num}</span>
+      <span class="check-title">${esc(p.title)}</span><span class="check-hours">${p.hours} jam</span>
+    </button>`).join('');
+}
+function renderGlossary(){
+  document.getElementById('gloss').innerHTML=GLOSSARY.map(g=>`<div class="gloss reveal-on-scroll"><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('');
+}
+
+/* ---------- done + progress ---------- */
+function persist(){ try{ localStorage.setItem(LS_KEY,JSON.stringify([...done])); }catch(e){} }
+function setDone(id,val){ if(val)done.add(id); else done.delete(id); persist(); syncDoneUI(); }
+function syncDoneUI(){
+  PROJECTS.forEach(p=>{
+    const isDone=done.has(p.id);
+    const art=pathEl.querySelector('.project[data-id="'+p.id+'"]');
+    if(art){
+      art.classList.toggle('done',isDone);
+      art.querySelector('.dot').textContent=isDone?'✓':p.num;
+      art.querySelector('[data-action="toggle-done"]').textContent=isDone?'↺ Tandai belum selesai':'✓ Tandai Selesai';
+    }
+    const ci=checklistEl.querySelector('.check-item[data-id="'+p.id+'"]');
+    if(ci){ ci.classList.toggle('done',isDone); ci.querySelector('.check-box').textContent=isDone?'✓':''; ci.setAttribute('aria-pressed',String(isDone)); }
+  });
+  updateProgress();
+}
+function progMessage(c,t){
+  if(c===0) return 'Mulai dari Proyek 01 — langkah pertama yang paling penting. 🌱';
+  if(c<t/2) return 'Momentum terbangun! Teruskan ke proyek berikutnya. 🔥';
+  if(c<t) return 'Hampir sampai — tinggal sedikit lagi menuju garis akhir. ⚡';
+  return 'Luar biasa! Kamu menuntaskan seluruh jalur belajar. 🏆';
+}
+function updateProgress(){
+  const total=PROJECTS.length, count=done.size, pct=Math.round(count/total*100);
+  const totalHours=PROJECTS.reduce((a,p)=>a+p.hours,0);
+  const doneHours=PROJECTS.filter(p=>done.has(p.id)).reduce((a,p)=>a+p.hours,0);
+  const mini=document.querySelector('.ring-mini .ring-fg');
+  if(mini){ mini.style.strokeDasharray=C_MINI; mini.style.strokeDashoffset=C_MINI*(1-count/total); }
+  const big=document.querySelector('.ring-big .ring-fg');
+  if(big){ big.style.strokeDasharray=C_BIG; big.style.strokeDashoffset=C_BIG*(1-count/total); }
+  document.getElementById('pillCount').textContent=count;
+  document.getElementById('ringPct').textContent=pct+'%';
+  document.getElementById('statProyek').textContent=count+'/'+total;
+  document.getElementById('statJam').textContent=doneHours+'/'+totalHours;
+  document.getElementById('statPct').textContent=pct+'%';
+  document.getElementById('barFill').style.width=pct+'%';
+  document.getElementById('progMsg').textContent=progMessage(count,total);
+}
+function toggleDone(id){
+  const was=done.has(id);
+  setDone(id,!was);
+  const p=PROJECTS.find(x=>x.id===id);
+  if(!was){
+    if(done.size===PROJECTS.length) celebrate();
+    else showToast('✅ Proyek '+p.num+' ditandai selesai',{actionLabel:'Urungkan',onAction:()=>setDone(id,was)});
+  }else{
+    showToast('↩︎ Proyek '+p.num+' dibatalkan',{actionLabel:'Urungkan',onAction:()=>setDone(id,was)});
+  }
+}
+
+/* ---------- clipboard ---------- */
+async function copyText(text){
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; } }catch(e){}
+  try{
+    const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok=document.execCommand('copy'); document.body.removeChild(ta); return ok;
+  }catch(e){ return false; }
+}
+
+/* ---------- toast ---------- */
+function showToast(msg,opts){
+  opts=opts||{};
+  while(toastWrap.children.length>2) toastWrap.firstChild.remove();
+  const el=document.createElement('div'); el.className='toast';
+  const s=document.createElement('span'); s.textContent=msg; el.appendChild(s);
+  let timer;
+  function dismiss(){ clearTimeout(timer); el.classList.remove('in'); setTimeout(()=>el.remove(),320); }
+  if(opts.actionLabel){ const b=document.createElement('button'); b.className='toast-act'; b.textContent=opts.actionLabel; b.onclick=()=>{ if(opts.onAction)opts.onAction(); dismiss(); }; el.appendChild(b); }
+  const x=document.createElement('button'); x.className='toast-x'; x.setAttribute('aria-label','Tutup'); x.textContent='✕'; x.onclick=dismiss; el.appendChild(x);
+  toastWrap.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('in'));
+  timer=setTimeout(dismiss,opts.duration||4200);
+}
+
+/* ---------- celebrate ---------- */
+function celebrate(){
+  showToast('🏆 Selamat! Seluruh jalur belajar selesai!',{duration:6000});
+  if(reduceMotion) return;
+  const ring=document.querySelector('.ring-big'); if(!ring) return;
+  const r=ring.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  const cols=['--html','--js','--css','--cyan','--magenta','--green'].map(getVar);
+  for(let i=0;i<44;i++){
+    const c=document.createElement('div'); c.className='confetti';
+    c.style.left=cx+'px'; c.style.top=cy+'px'; c.style.background=cols[i%cols.length];
+    c.style.setProperty('--tx',(Math.random()*480-240)+'px');
+    c.style.setProperty('--ty',(Math.random()*380+120)+'px');
+    c.style.setProperty('--r',(Math.random()*900-450)+'deg');
+    c.style.animationDelay=(Math.random()*.12)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1700);
+  }
+}
+
+/* ---------- events ---------- */
+pathEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-action]'); if(!btn) return;
+  const art=e.target.closest('.project'); if(!art) return;
+  const id=art.dataset.id, p=PROJECTS.find(x=>x.id===id), act=btn.dataset.action;
+  if(act==='toggle-flow'){
+    const open=!flowOpen.has(id); if(open)flowOpen.add(id); else flowOpen.delete(id);
+    art.querySelector('[data-reveal="flow"]').classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open)); updateExpandLabel();
+  }else if(act==='toggle-code'){
+    const open=!codeOpen.has(id); if(open)codeOpen.add(id); else codeOpen.delete(id);
+    art.querySelector('[data-reveal="code"]').classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',String(open));
+  }else if(act==='copy'){
+    copyText(p.code).then(ok=>{
+      if(ok){ btn.classList.add('ok'); btn.textContent='✓ Tersalin'; showToast('📋 Kode awal disalin ke clipboard'); setTimeout(()=>{ btn.classList.remove('ok'); btn.textContent='📋 Salin'; },1800); }
+      else showToast('⚠️ Gagal menyalin — salin manual dari blok kode');
+    });
+  }else if(act==='toggle-done'){ toggleDone(id); }
+});
+checklistEl.addEventListener('click',e=>{ const it=e.target.closest('.check-item'); if(it) toggleDone(it.dataset.id); });
+
+document.querySelectorAll('.tech-chip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    filterTech=chip.dataset.tech;
+    document.querySelectorAll('.tech-chip').forEach(c=>c.classList.toggle('active',c===chip));
+    renderPath(true);
+  });
+});
+document.getElementById('levelSel').addEventListener('change',e=>{ filterLevel=e.target.value; renderPath(true); });
+document.getElementById('sortSel').addEventListener('change',e=>{ sortMode=e.target.value; renderPath(true); });
+expandAllBtn.addEventListener('click',()=>{
+  const vis=visibleProjects(); const allOpen=vis.length>0 && vis.every(p=>flowOpen.has(p.id));
+  vis.forEach(p=>{ if(allOpen)flowOpen.delete(p.id); else flowOpen.add(p.id); });
+  renderPath(true);
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(done.size===0){ showToast('Belum ada progres untuk direset 🙂'); return; }
+  const snap=new Set(done); done.clear(); persist(); syncDoneUI();
+  showToast('🗑️ Progres direset',{actionLabel:'Urungkan',onAction:()=>{ snap.forEach(id=>done.add(id)); persist(); syncDoneUI(); }});
+});
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav'), scrollProg=document.getElementById('scrollProg');
+const menuBtn=document.getElementById('menuBtn'), mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',()=>{ const open=mobileMenu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',String(open)); menuBtn.textContent=open?'✕':'☰'; });
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent='☰'; }));
+let ticking=false;
+function onScroll(){
+  const st=window.scrollY||document.documentElement.scrollTop;
+  nav.classList.toggle('scrolled',st>10);
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  scrollProg.style.width=(h>0?(st/h*100):0)+'%';
+  ticking=false;
+}
+window.addEventListener('scroll',()=>{ if(!ticking){ requestAnimationFrame(onScroll); ticking=true; } },{passive:true});
+
+/* ---------- observers ---------- */
+let revealIO=null;
+if('IntersectionObserver' in window){
+  revealIO=new IntersectionObserver((ents)=>{ ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); } }); },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+}
+function observeReveals(root){
+  const els=(root||document).querySelectorAll('.reveal-on-scroll:not(.in)');
+  if(revealIO) els.forEach(el=>revealIO.observe(el));
+  else els.forEach(el=>el.classList.add('in'));
+}
+function setupSpy(){
+  if(!('IntersectionObserver' in window)) return;
+  const links=[...document.querySelectorAll('.nav-link')];
+  const spy=new IntersectionObserver((ents)=>{
+    ents.forEach(en=>{ if(en.isIntersecting){ const id='#'+en.target.id; links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id)); } });
+  },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+  document.querySelectorAll('main section[id]').forEach(s=>spy.observe(s));
+}
+
+/* ---------- hero terminal ---------- */
+function startTerminal(){
+  const term=document.getElementById('term'); if(!term) return;
+  term.innerHTML=TERM_LINES.map(l=>`<div class="tline c-${l.c}"><span class="tp">${l.p}</span><span class="tt">${esc(l.t)}</span></div>`).join('')+'<div class="tline"><span class="tp">$</span><span class="tcursor">▋</span></div>';
+  const lines=[...term.querySelectorAll('.tline')];
+  if(reduceMotion){ lines.forEach(el=>el.classList.add('show')); return; }
+  lines.forEach((el,i)=>setTimeout(()=>el.classList.add('show'),380+i*230));
+}
+
+/* ---------- init ---------- */
+renderChecklist();
+renderGlossary();
+renderPath(false);
+syncDoneUI();
+observeReveals(document);
+setupSpy();
+startTerminal();
+onScroll();
+</script>
+</body>
+</html>
